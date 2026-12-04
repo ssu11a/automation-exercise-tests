@@ -1,1 +1,1 @@
-{"id":"7d385a5742fa9850893ac0d6c4bdd725","fullName":"regression/products.spec.ts › Actions with products › Add Products in Cart","name":"Add Products in Cart","status":"passed","testResultsByEnv":{"default":"c23b7d0c93b368e8161172029d439bb2"}}
+{"id":"7d385a5742fa9850893ac0d6c4bdd725","fullName":"regression/products.spec.ts › Actions with products › Add Products in Cart","name":"Add Products in Cart","status":"broken","testResultsByEnv":{"default":"d193b3afb5fdd011fc195a98f5494aa9"}}

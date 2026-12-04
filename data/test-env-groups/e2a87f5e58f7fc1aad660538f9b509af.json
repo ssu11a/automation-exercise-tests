@@ -1,1 +1,1 @@
-{"id":"e2a87f5e58f7fc1aad660538f9b509af","fullName":"regression/userAccount.spec.ts › User registration › Register user","name":"Register user","status":"passed","testResultsByEnv":{"default":"4c6c2b80a0e33ffcc8ef7418824c33ce"}}
+{"id":"e2a87f5e58f7fc1aad660538f9b509af","fullName":"regression/userAccount.spec.ts › User registration › Register user","name":"Register user","status":"failed","testResultsByEnv":{"default":"bd515dbf204c092a07175c0f1920f7a7"}}
