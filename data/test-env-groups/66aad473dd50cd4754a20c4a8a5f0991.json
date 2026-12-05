@@ -1,1 +1,1 @@
-{"id":"66aad473dd50cd4754a20c4a8a5f0991","fullName":"regression/products.spec.ts › Products categories and brands › View categories products","name":"View categories products","status":"passed","testResultsByEnv":{"default":"e32e84d811d27b447729021f7f4170ee"}}
+{"id":"66aad473dd50cd4754a20c4a8a5f0991","fullName":"regression/products.spec.ts › Products categories and brands › View categories products","name":"View categories products","status":"failed","testResultsByEnv":{"default":"02ba6004838900655972700ce98509d6"}}
