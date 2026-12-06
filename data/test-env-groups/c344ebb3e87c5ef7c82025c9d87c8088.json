@@ -1,1 +1,1 @@
-{"id":"c344ebb3e87c5ef7c82025c9d87c8088","fullName":"regression/userAccount.spec.ts › User authentication › Login User with correct email and password","name":"Login User with correct email and password","status":"passed","testResultsByEnv":{"default":"c3262416346bf659b37c0f2f25673160"}}
+{"id":"c344ebb3e87c5ef7c82025c9d87c8088","fullName":"regression/userAccount.spec.ts › User authentication › Login User with correct email and password","name":"Login User with correct email and password","status":"failed","testResultsByEnv":{"default":"1c13f8c6ede5ac37c89ab69342747f76"}}

@@ -1,1 +1,1 @@
-{"id":"e154e81f7fd22c8e51c49dfd82c7ce8b","fullName":"regression/subscription.spec.ts › Subscription cases › Verify Subscription in home page","name":"Verify Subscription in home page","status":"passed","testResultsByEnv":{"default":"f9e26b39eb2a57bbb17d6903dd8da4b9"}}
+{"id":"e154e81f7fd22c8e51c49dfd82c7ce8b","fullName":"regression/subscription.spec.ts › Subscription cases › Verify Subscription in home page","name":"Verify Subscription in home page","status":"failed","testResultsByEnv":{"default":"5e9e3605332bba22d109475e0c7418f9"}}
