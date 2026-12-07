@@ -1,1 +1,1 @@
-{"id":"3d8805c8067292ff81c5c1a6c5ef72b5","fullName":"regression/testCases.spec.ts › Verify Test Cases Page","name":"Verify Test Cases Page","status":"failed","testResultsByEnv":{"default":"0e42c1c91fbdd8464c45db3d88d91112"}}
+{"id":"3d8805c8067292ff81c5c1a6c5ef72b5","fullName":"regression/testCases.spec.ts › Verify Test Cases Page","name":"Verify Test Cases Page","status":"broken","testResultsByEnv":{"default":"abc87b17653ba547d356db8d0b3fe55e"}}
