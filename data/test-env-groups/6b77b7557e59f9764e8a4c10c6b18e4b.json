@@ -1,1 +1,1 @@
-{"id":"6b77b7557e59f9764e8a4c10c6b18e4b","fullName":"regression/products.spec.ts › Actions with products › Search product","name":"Search product","status":"passed","testResultsByEnv":{"default":"ddf95a9219502b12450f58d6d179dc1f"}}
+{"id":"6b77b7557e59f9764e8a4c10c6b18e4b","fullName":"regression/products.spec.ts › Actions with products › Search product","name":"Search product","status":"failed","testResultsByEnv":{"default":"c9b8512c47575245c3b452e576a57c7d"}}
