@@ -7,11 +7,14 @@ test('Home page and primary navigation', {
     { type: 'description', description: 'The home page is available and navigation to the product catalogue works.' }
   ]
 }, async ({ homePage, productsPage }) => {
-  await homePage.goto();
+  await test.step('Open the home page', async () => {
+    await homePage.goto();
+    await expect(homePage.logo, 'The home page logo is visible').toBeVisible();
+    await expect(homePage.sliderCarousel, 'The home page carousel is visible').toBeVisible();
+  });
 
-  await expect(homePage.logo).toBeVisible();
-  await expect(homePage.sliderCarousel).toBeVisible();
-
-  await homePage.openNavBarOption('products');
-  await expect(productsPage.title).toHaveText('All Products');
+  await test.step('Open the product catalogue', async () => {
+    await homePage.openNavBarOption('products');
+    await expect(productsPage.title, 'The catalogue heading reads "All Products"').toHaveText('All Products');
+  });
 });

@@ -4,7 +4,7 @@ import { createReviewData } from "@testData";
 test.beforeEach(async ({ homePage }) => {
   await test.step('Open the home page', async () => {
     await homePage.goto();
-    await expect(homePage.logo).toBeVisible();
+    await expect(homePage.logo, 'The home page logo is visible').toBeVisible();
   });
 });
 
@@ -12,7 +12,7 @@ test.describe('Actions with products', () => {
   test.beforeEach(async ({ homePage, productsPage }) => {
     await test.step('Open the products page', async () => {
       await homePage.openNavBarOption('products');
-      await expect(productsPage.title).toHaveText('All Products');
+      await expect(productsPage.title, 'The page heading reads "All Products"').toHaveText('All Products');
     });
   });
 
@@ -23,29 +23,32 @@ test.describe('Actions with products', () => {
     await test.step('Ensure that the product list is visible', async () => {
       const productCards = await productsPage.productCards.count();
 
-      expect(productCards).toBeGreaterThan(0);
+      expect(productCards, 'The catalog contains at least one product').toBeGreaterThan(0);
     });
 
-    await test.step('Click on "View Product" of first product', async () => {
+    await test.step('Open the product details for Blue Top', async () => {
       await productsPage.productCards.openDetails('Blue Top');
-      await expect(productsPage.page).toHaveURL('product_details/1');
+      await expect(productsPage.page, 'The browser opens product_details/1').toHaveURL('product_details/1');
     });
 
     await test.step('Verify that product details are visible', async () => {
-      await expect(productDetailsPage.productName).toBeVisible();
-      await expect(productDetailsPage.category).toBeVisible();
-      await expect(productDetailsPage.price).toBeVisible();
-      await expect(productDetailsPage.availability).toBeVisible();
-      await expect(productDetailsPage.condition).toBeVisible();
-      await expect(productDetailsPage.brand).toBeVisible();
+      await expect(productDetailsPage.productName, 'The product name is visible').toBeVisible();
+      await expect(productDetailsPage.category, 'The product category is visible').toBeVisible();
+      await expect(productDetailsPage.price, 'The price is visible').toBeVisible();
+      await expect(productDetailsPage.availability, 'The availability is visible').toBeVisible();
+      await expect(productDetailsPage.condition, 'The product condition is visible').toBeVisible();
+      await expect(productDetailsPage.brand, 'The brand is visible').toBeVisible();
     });
   });
 
   test('Search product', regressionTestDetails('@catalog'), async ({ productsPage }) => {
-    await test.step('Enter product name in search input and click search button', async () => {
+    await test.step('Search for Blue Top', async () => {
       await productsPage.searchProduct('Blue Top');
-      await expect(productsPage.searchedProductsTitle).toBeVisible();
-      await expect(productsPage.productCards.getByName('Blue Top')).toBeVisible();
+      await expect(productsPage.searchedProductsTitle, 'The search results heading is visible').toBeVisible();
+      await expect(
+        productsPage.productCards.getByName('Blue Top'),
+        'Blue Top appears in the search results'
+      ).toBeVisible();
     });
   });
 
@@ -56,7 +59,7 @@ test.describe('Actions with products', () => {
       { name: 'Men Tshirt', price: 400, quantity: 1 }
     ];
 
-    await test.step('Hover over first product and click "Add to cart"', async () => {
+    await test.step('Add Blue Top and Men Tshirt, then open the cart', async () => {
       await productsPage.productCards.addToCart(expectedProducts[0].name);
       await productsPage.addToCartModal.continueShopping();
       await productsPage.productCards.addToCart(expectedProducts[1].name);
@@ -77,9 +80,9 @@ test.describe('Actions with products', () => {
       quantity: 4
     };
 
-    await test.step('Click on "View Product" of first product', async () => {
+    await test.step('Open the product details for Blue Top', async () => {
       await productsPage.productCards.openDetails(expectedProduct.name);
-      await expect(productsPage.page).toHaveURL('product_details/1');
+      await expect(productsPage.page, 'The browser opens product_details/1').toHaveURL('product_details/1');
     });
 
     await test.step('Increase quantity to 4 and add product to cart', async () => {
@@ -105,9 +108,9 @@ test.describe('Actions with products', () => {
     const { userName, email, password } = registeredUser;
     let productNames: string[];
 
-    await test.step('Search product', async () => {
+    await test.step('Search for T-shirt', async () => {
       await productsPage.searchProduct('T-shirt');
-      await expect(productsPage.searchedProductsTitle).toBeVisible();
+      await expect(productsPage.searchedProductsTitle, 'The search results heading is visible').toBeVisible();
       await productsPage.page.waitForLoadState('load');
     });
 
@@ -122,7 +125,7 @@ test.describe('Actions with products', () => {
     await test.step('Add all searched products to cart', async () => {
       productNames = (await productsPage.productCards.name.allTextContents())
         .map(name => name.trim());
-      expect(productNames.length).toBeGreaterThan(0);
+      expect(productNames.length, 'The search returns at least one product').toBeGreaterThan(0);
 
       for (const productName of productNames) {
         await productsPage.productCards.addToCart(productName);
@@ -140,9 +143,12 @@ test.describe('Actions with products', () => {
 
     await test.step('Open Signup / Login and log in as registered user', async () => {
       await cartPage.openNavBarOption('login');
-      await expect(loginPage.loginTitle).toBeVisible();
+      await expect(loginPage.loginTitle, 'The login heading is visible').toBeVisible();
       await loginPage.login({ email, password });
-      await expect(homePage.navBar).toContainText(`Logged in as ${userName}`);
+      await expect(
+        homePage.navBar,
+        'The navigation bar shows the registered user as logged in'
+      ).toContainText(`Logged in as ${userName}`);
     });
 
     await test.step('Open cart again and verify products are still visible after login', async () => {
@@ -155,10 +161,10 @@ test.describe('Actions with products', () => {
   });
 
   test('Add review on product', regressionTestDetails('@catalog'), async ({productsPage, productDetailsPage}) => {
-    await test.step('Open card details page', async () => {
+    await test.step('Open the product details page', async () => {
       await productsPage.productCards.openDetails('Blue Top');
 
-      await expect(productDetailsPage.reviewTitle).toBeVisible();
+      await expect(productDetailsPage.reviewTitle, 'The review form heading is visible').toBeVisible();
     });
 
     await test.step('Fill review and submit', async () => {
@@ -166,7 +172,10 @@ test.describe('Actions with products', () => {
 
       await productDetailsPage.fillReviewDataAndSubmit(reviewData);
 
-      await expect(productDetailsPage.reviewSuccessAlert).toBeVisible();
+      await expect(
+        productDetailsPage.reviewSuccessAlert,
+        'A confirmation appears for the submitted review'
+      ).toBeVisible();
     });
   })
 });
@@ -177,16 +186,22 @@ test.describe('Products categories and brands', () => {
       await productsPage.leftSidebar.openSubcategory('Women', 'Dress');
       const productsCards = await productsPage.productCards.count();
 
-      await expect(productsPage.title).toHaveText('Women -  Dress Products');
-      expect(productsCards).toBeGreaterThan(0);
+      await expect(
+        productsPage.title,
+        'The heading identifies the women’s dresses category'
+      ).toHaveText('Women -  Dress Products');
+      expect(productsCards, 'The category lists at least one product').toBeGreaterThan(0);
     });
 
     await test.step('Open subcategory - jeans', async () => {
       await productsPage.leftSidebar.openSubcategory('Men', 'Jeans');
       const productsCards = await productsPage.productCards.count();
 
-      await expect(productsPage.title).toHaveText('Men -  Jeans Products');
-      expect(productsCards).toBeGreaterThan(0);
+      await expect(
+        productsPage.title,
+        'The heading identifies the men’s jeans category'
+      ).toHaveText('Men -  Jeans Products');
+      expect(productsCards, 'The category lists at least one product').toBeGreaterThan(0);
     });
   });
 
@@ -195,16 +210,22 @@ test.describe('Products categories and brands', () => {
       await productsPage.leftSidebar.openBrand('Polo');
       const productsCards = productsPage.productCards;
 
-      await expect(productsPage.title).toHaveText('Brand -  Polo Products');
-      await expect(productsCards.root).toHaveCount(6);
+      await expect(
+        productsPage.title,
+        'The heading identifies Polo products'
+      ).toHaveText('Brand -  Polo Products');
+      await expect(productsCards.root, 'The catalog lists six Polo products').toHaveCount(6);
     });
 
     await test.step('Open brand - H&M', async () => {
       await productsPage.leftSidebar.openBrand('H&M');
       const productsCards = productsPage.productCards;
 
-      await expect(productsPage.title).toHaveText('Brand -  H&M Products');
-      await expect(productsCards.root).toHaveCount(5);
+      await expect(
+        productsPage.title,
+        'The heading identifies H&M products'
+      ).toHaveText('Brand -  H&M Products');
+      await expect(productsCards.root, 'The catalog lists five H&M products').toHaveCount(5);
     });
   });
 });
@@ -219,7 +240,10 @@ test('Add to cart from recommended items', regressionTestDetails('@catalog', '@c
   await test.step('Scroll to recommended items', async () => {
     await homePage.recomendedItems.scrollIntoViewIfNeeded();
 
-    await expect(homePage.recomendedItems).toContainText('recommended items');
+    await expect(
+      homePage.recomendedItems,
+      'The section is labeled "recommended items"'
+    ).toContainText('recommended items');
   });
 
   await test.step('Add recommended item to cart', async () => {

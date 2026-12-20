@@ -7,6 +7,6 @@ test('Verify Test Cases Page', regressionTestDetails('@content'), async ({
   await test.step('Open the test cases page', async () => {
     await homePage.goto();
     await homePage.openNavBarOption('testCases');
-    await expect(testCasesPage.title).toBeVisible();
+    await expect(testCasesPage.title, 'The Test Cases heading is visible').toBeVisible();
   });
 });

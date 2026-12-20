@@ -42,10 +42,10 @@ export class CartItemsTableComponent {
   async expectProduct(product: ExpectedCartProduct): Promise<void> {
     const productRow = this.getProductRow(product.name);
 
-    await expect(productRow.root).toBeVisible();
-    await expect(productRow.price).toHaveText(`Rs. ${product.price}`);
-    await expect(productRow.quantity).toHaveText(String(product.quantity));
-    await expect(productRow.total).toHaveText(
+    await expect(productRow.root, `Product ${product.name} is visible in the cart`).toBeVisible();
+    await expect(productRow.price, `The unit price of ${product.name} is Rs. ${product.price}`).toHaveText(`Rs. ${product.price}`);
+    await expect(productRow.quantity, `The quantity of ${product.name} is ${product.quantity}`).toHaveText(String(product.quantity));
+    await expect(productRow.total, `The total for ${product.name} is Rs. ${product.price * product.quantity}`).toHaveText(
       `Rs. ${product.price * product.quantity}`
     );
   }
@@ -69,7 +69,7 @@ export class CartItemsTableComponent {
   async expectProductNotPresent(productName: string): Promise<void> {
     await expect.poll(
       async () => this.getProductRow(productName).root.count(),
-      { timeout: 20_000 }
+      { timeout: 20_000, message: `Product ${productName} is absent from the cart` }
     ).toBe(0);
   }
 }

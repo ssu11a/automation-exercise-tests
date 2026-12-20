@@ -19,20 +19,28 @@ test('Registered user can place an order', {
   const { userName, email, password, signupForm } = registeredUser;
   const product = { name: 'Blue Top', price: 500, quantity: 1 };
 
-  await homePage.goto();
-  await homePage.openNavBarOption('login');
-  await loginPage.login({ email, password });
-  await expect(homePage.navBar).toContainText(`Logged in as ${userName}`);
+  await test.step('Sign in from the home page with a registered account', async () => {
+    await homePage.goto();
+    await homePage.openNavBarOption('login');
+    await loginPage.login({ email, password });
+    await expect(homePage.navBar, 'The navigation bar shows the registered user as signed in').toContainText(`Logged in as ${userName}`);
+  });
 
-  await homePage.productCards.addToCart(product.name);
-  await homePage.addToCartModal.viewCart();
-  await cartPage.cartItemsTable.expectProduct(product);
+  await test.step('Add Blue Top and review the cart', async () => {
+    await homePage.productCards.addToCart(product.name);
+    await homePage.addToCartModal.viewCart();
+    await cartPage.cartItemsTable.expectProduct(product);
+  });
 
-  await cartPage.submitProcessCheckout();
-  await checkoutPage.cartItemsTable.expectProduct(product);
-  await checkoutPage.placeOrder();
+  await test.step('Proceed to checkout and review the order', async () => {
+    await cartPage.submitProcessCheckout();
+    await checkoutPage.cartItemsTable.expectProduct(product);
+  });
 
-  await paymentPage.fillPaymentDetails(createPaymentData(signupForm.addressInfo));
-  await paymentPage.submitPayment();
-  await expect(paymentDonePage.orderPlacedHeading).toBeVisible();
+  await test.step('Place the order and submit payment details', async () => {
+    await checkoutPage.placeOrder();
+    await paymentPage.fillPaymentDetails(createPaymentData(signupForm.addressInfo));
+    await paymentPage.submitPayment();
+    await expect(paymentDonePage.orderPlacedHeading, 'The order confirmation heading is visible').toBeVisible();
+  });
 });

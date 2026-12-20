@@ -9,7 +9,7 @@ import { createPaymentData } from '@testData';
 test.beforeEach(async ({ homePage }) => {
   await test.step('Open the home page', async () => {
     await homePage.goto();
-    await expect(homePage.logo).toBeVisible();
+    await expect(homePage.logo, 'The home page logo is visible').toBeVisible();
   });
 });
 
@@ -42,9 +42,9 @@ test.describe('Order cases', () => {
       });
       await signupPage.fillSignupForm(userData.signupForm);
       await signupPage.submitSignupForm();
-      await expect(accountCreatedPage.accountCreatedTitle).toBeVisible();
+      await expect(accountCreatedPage.accountCreatedTitle, 'The account creation confirmation is visible').toBeVisible();
       await accountCreatedPage.continueToHomePage();
-      await expect(homePage.navBar).toContainText(`Logged in as ${userData.userName}`);
+      await expect(homePage.navBar, 'The navigation bar shows the registered user as signed in').toContainText(`Logged in as ${userData.userName}`);
     });
 
     await test.step('Add product to cart', async () => {
@@ -54,7 +54,7 @@ test.describe('Order cases', () => {
 
     await test.step('Process checkout', async () => {
       await homePage.openNavBarOption('cart');
-      await expect(cartPage.page).toHaveURL(/cart/);
+      await expect(cartPage.page, 'The URL contains "cart"').toHaveURL(/cart/);
       await cartPage.submitProcessCheckout();
     });
 
@@ -65,7 +65,7 @@ test.describe('Order cases', () => {
 
     await test.step('Delete account', async () => {
       await homePage.openNavBarOption('deleteAccount');
-      await expect(accountDeletedPage.accountDeletedTitle).toBeVisible();
+      await expect(accountDeletedPage.accountDeletedTitle, 'The account deletion confirmation is visible').toBeVisible();
       await accountDeletedPage.continueToHomePage();
     });
   });
@@ -94,7 +94,7 @@ test.describe('Order cases', () => {
 
     await test.step('Open cart and proceed to checkout', async () => {
       await homePage.openNavBarOption('cart');
-      await expect(cartPage.page).toHaveURL(/cart/);
+      await expect(cartPage.page, 'The URL contains "cart"').toHaveURL(/cart/);
       await cartPage.submitProcessCheckout();
     });
 
@@ -103,9 +103,9 @@ test.describe('Order cases', () => {
       await loginPage.signUp({ userName: userData.userName, email: userData.email });
       await signupPage.fillSignupForm(userData.signupForm);
       await signupPage.submitSignupForm();
-      await expect(accountCreatedPage.accountCreatedTitle).toBeVisible();
+      await expect(accountCreatedPage.accountCreatedTitle, 'The account creation confirmation is visible').toBeVisible();
       await accountCreatedPage.continueToHomePage();
-      await expect(homePage.navBar).toContainText(`Logged in as ${userData.userName}`);
+      await expect(homePage.navBar, 'The navigation bar shows the registered user as signed in').toContainText(`Logged in as ${userData.userName}`);
     });
 
     await test.step('Return to checkout and verify address', async () => {
@@ -120,7 +120,7 @@ test.describe('Order cases', () => {
       await checkoutPage.placeOrder();
       await paymentPage.fillPaymentDetails(paymentData);
       await paymentPage.submitPayment();
-      await expect(paymentDonePage.orderPlacedHeading).toBeVisible();
+      await expect(paymentDonePage.orderPlacedHeading, 'The order confirmation heading is visible').toBeVisible();
     });
 
     await test.step('Download and verify invoice', async () => {
@@ -128,21 +128,21 @@ test.describe('Order cases', () => {
       await paymentDonePage.downloadInvoiceBtn.click();
       const download = await downloadPromise;
       
-      expect(download.suggestedFilename()).toBe('invoice.txt');
+      expect(download.suggestedFilename(), 'The suggested file name is invoice.txt').toBe('invoice.txt');
       
       const invoicePath = await download.path();
 
       const invoiceText = await readFile(invoicePath, 'utf8');
 
       const { firstName, lastName } = userData.signupForm.addressInfo;
-      expect(invoiceText).toContain(`Hi ${firstName} ${lastName}, Your total purchase amount is ${expectedProduct.price}. Thank you`);
+      expect(invoiceText, 'The invoice contains the customer name and the total purchase amount').toContain(`Hi ${firstName} ${lastName}, Your total purchase amount is ${expectedProduct.price}. Thank you`);
     });
 
     await test.step('Continue to home page and delete account', async () => {
       await paymentDonePage.continueBtn.click();
-      await expect(homePage.sliderCarousel).toBeVisible();
+      await expect(homePage.sliderCarousel, 'The home page carousel is visible').toBeVisible();
       await homePage.openNavBarOption('deleteAccount');
-      await expect(accountDeletedPage.accountDeletedTitle).toBeVisible();
+      await expect(accountDeletedPage.accountDeletedTitle, 'The account deletion confirmation is visible').toBeVisible();
       await accountDeletedPage.continueToHomePage();
     });
   });
@@ -172,7 +172,7 @@ test.describe('Order cases', () => {
 
     await test.step('Open cart', async () => {
       await homePage.addToCartModal.viewCart();
-      await expect(cartPage.cartItemsTable.root).toBeVisible();
+      await expect(cartPage.cartItemsTable.root, 'The cart table is visible').toBeVisible();
     });
 
     await test.step('Process checkout', async () => {
@@ -187,12 +187,12 @@ test.describe('Order cases', () => {
     });
 
     await test.step('Verify account created and continue to home page', async () => {
-      await expect(accountCreatedPage.accountCreatedTitle).toBeVisible();
+      await expect(accountCreatedPage.accountCreatedTitle, 'The account creation confirmation is visible').toBeVisible();
       await accountCreatedPage.continueToHomePage();
     });
 
     await test.step('Verify logged in as username at top and go to cart', async () => {
-      await expect(homePage.navBar).toContainText(`Logged in as ${registerUserData.userName}`);
+      await expect(homePage.navBar, 'The navigation bar shows the registered user as signed in').toContainText(`Logged in as ${registerUserData.userName}`);
       await homePage.openNavBarOption('cart');
     });
 
@@ -215,20 +215,20 @@ test.describe('Order cases', () => {
       await paymentPage.fillPaymentDetails(paymentData);
       await paymentPage.submitPayment();
 
-      await expect(paymentDonePage.orderPlacedHeading).toBeVisible();
+      await expect(paymentDonePage.orderPlacedHeading, 'The order confirmation heading is visible').toBeVisible();
     });
 
     await test.step('Download and verify invoice', async () => {
       const downloadPromise = paymentDonePage.page.waitForEvent('download');
       await paymentDonePage.downloadInvoiceBtn.click();
       const download = await downloadPromise;
-      expect(download.suggestedFilename()).toBe('invoice.txt');
+      expect(download.suggestedFilename(), 'The suggested file name is invoice.txt').toBe('invoice.txt');
       const invoicePath = await download.path();
 
       const invoiceText = await readFile(invoicePath, 'utf8');
 
       const { firstName, lastName } = registerUserData.signupForm.addressInfo;
-      expect(invoiceText).toContain(
+      expect(invoiceText, 'The invoice contains the customer name and the total purchase amount').toContain(
         `Hi ${firstName} ${lastName}, Your total purchase amount is ${expectedProduct.price}. Thank you`
       );
     });
@@ -236,7 +236,7 @@ test.describe('Order cases', () => {
     await test.step('Continue to home page', async () => {
       await paymentDonePage.continueBtn.click();
 
-      await expect(homePage.sliderCarousel).toBeVisible();
+      await expect(homePage.sliderCarousel, 'The home page carousel is visible').toBeVisible();
     });
   });
 
@@ -256,7 +256,7 @@ test.describe('Order cases', () => {
     await test.step('Open login page and log in as registered user', async () => {
       await homePage.openNavBarOption('login');
       await loginPage.login({ email, password });
-      await expect(homePage.navBar).toContainText(`Logged in as ${userName}`);
+      await expect(homePage.navBar, 'The navigation bar shows the registered user as signed in').toContainText(`Logged in as ${userName}`);
     });
 
     await test.step('Add product to cart', async () => {
@@ -265,7 +265,7 @@ test.describe('Order cases', () => {
 
     await test.step('Open cart', async () => {
       await homePage.addToCartModal.viewCart();
-      await expect(cartPage.cartItemsTable.root).toBeVisible();
+      await expect(cartPage.cartItemsTable.root, 'The cart table is visible').toBeVisible();
     });
 
     await test.step('Process checkout', async () => {
@@ -287,7 +287,7 @@ test.describe('Order cases', () => {
       await paymentPage.fillPaymentDetails(paymentData);
       await paymentPage.submitPayment();
 
-      await expect(paymentDonePage.orderPlacedHeading).toBeVisible();
+      await expect(paymentDonePage.orderPlacedHeading, 'The order confirmation heading is visible').toBeVisible();
     });
   });
 
@@ -301,7 +301,7 @@ test.describe('Order cases', () => {
 
     await test.step('Open cart', async () => {
       await homePage.addToCartModal.viewCart();
-      await expect(cartPage.cartItemsTable.root).toBeVisible();
+      await expect(cartPage.cartItemsTable.root, 'The cart table is visible').toBeVisible();
     });
 
     await test.step('Remove product from cart', async () => {

@@ -11,12 +11,16 @@ test('Product catalogue and product details are available', {
   productsPage,
   productDetailsPage
 }) => {
-  await homePage.goto();
-  await homePage.openNavBarOption('products');
-  await expect(productsPage.title).toHaveText('All Products');
+  await test.step('Open the product catalogue from the home page', async () => {
+    await homePage.goto();
+    await homePage.openNavBarOption('products');
+    await expect(productsPage.title, 'The catalogue heading reads "All Products"').toHaveText('All Products');
+  });
 
-  await productsPage.productCards.openDetails('Blue Top');
-  await expect(productDetailsPage.productName).toBeVisible();
-  await expect(productDetailsPage.price).toBeVisible();
-  await expect(productDetailsPage.availability).toBeVisible();
+  await test.step('Open the product details for Blue Top', async () => {
+    await productsPage.productCards.openDetails('Blue Top');
+    await expect(productDetailsPage.productName, 'The product name is visible').toBeVisible();
+    await expect(productDetailsPage.price, 'The product price is visible').toBeVisible();
+    await expect(productDetailsPage.availability, 'Product availability is visible').toBeVisible();
+  });
 });

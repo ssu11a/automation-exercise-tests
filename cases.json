@@ -1,0 +1,4103 @@
+{
+  "cases": [
+    {
+      "source": {
+        "filePath": "tests/api/account.api.spec.ts",
+        "line": 5,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Creates a user account",
+      "suite": [
+        "api",
+        "User account API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/account.api.spec.ts",
+            "line": 9,
+            "column": 13
+          },
+          "callStack": [],
+          "title": "POST /api/createAccount with new user details",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 12,
+                "column": 9
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 13,
+                "column": 9
+              },
+              "callStack": [],
+              "description": "The response body contains code 201 and \"User created!\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/account.api.spec.ts",
+        "line": 20,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Deletes a user account",
+      "suite": [
+        "api",
+        "User account API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/account.api.spec.ts",
+            "line": 23,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/createAccount with new user details",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 26,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 201 and \"User created!\"",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/api/account.api.spec.ts",
+            "line": 29,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "DELETE /api/deleteAccount with the new account credentials",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 32,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 33,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 200 and \"Account deleted!\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/account.api.spec.ts",
+        "line": 37,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Updates a user account",
+      "suite": [
+        "api",
+        "User account API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/account.api.spec.ts",
+            "line": 40,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "PUT /api/updateAccount with a new name and city",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 47,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 48,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 200 and \"User updated!\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/account.api.spec.ts",
+        "line": 52,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Returns a user account by email",
+      "suite": [
+        "api",
+        "User account API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/account.api.spec.ts",
+            "line": 53,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "GET /api/getUserDetailByEmail with the registered email address",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 56,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/account.api.spec.ts",
+                "line": 58,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The email, username, first name and last name match the registered user",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/catalog.api.spec.ts",
+        "line": 4,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Returns all products",
+      "suite": [
+        "api",
+        "Catalogue API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/catalog.api.spec.ts",
+            "line": 5,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "GET /api/productsList",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 8,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 11,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "At least one product has an ID, name, rupee price, brand, category and user type",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/catalog.api.spec.ts",
+        "line": 26,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Rejects POST to the products list",
+      "suite": [
+        "api",
+        "Catalogue API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/catalog.api.spec.ts",
+            "line": 27,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/productsList",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 30,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 31,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 405 and reports that POST is unsupported",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/catalog.api.spec.ts",
+        "line": 38,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Returns all brands",
+      "suite": [
+        "api",
+        "Catalogue API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/catalog.api.spec.ts",
+            "line": 39,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "GET /api/brandsList",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 42,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 45,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "At least one brand has a numeric ID and a brand name",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/catalog.api.spec.ts",
+        "line": 51,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Rejects PUT to the brands list",
+      "suite": [
+        "api",
+        "Catalogue API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/catalog.api.spec.ts",
+            "line": 52,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "PUT /api/brandsList",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 55,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 56,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 405 and reports that PUT is unsupported",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/catalog.api.spec.ts",
+        "line": 63,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Searches products by term",
+      "suite": [
+        "api",
+        "Catalogue API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/catalog.api.spec.ts",
+            "line": 64,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/searchProduct with the search term \"Blue Top\"",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 67,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 69,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The search results include \"Blue Top\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/catalog.api.spec.ts",
+        "line": 75,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Requires the search_product parameter",
+      "suite": [
+        "api",
+        "Catalogue API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/catalog.api.spec.ts",
+            "line": 76,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/searchProduct without search_product",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 79,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/catalog.api.spec.ts",
+                "line": 80,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 400 and identifies the missing search_product parameter",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/login.api.spec.ts",
+        "line": 5,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verifies valid credentials",
+      "suite": [
+        "api",
+        "Login verification API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/login.api.spec.ts",
+            "line": 6,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/verifyLogin with valid credentials",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 9,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 10,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 200 and \"User exists!\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/login.api.spec.ts",
+        "line": 14,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Requires both login parameters",
+      "suite": [
+        "api",
+        "Login verification API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/login.api.spec.ts",
+            "line": 15,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/verifyLogin without an email address",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 18,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 19,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 400 and reports a missing email or password",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/login.api.spec.ts",
+        "line": 26,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Rejects DELETE to login verification",
+      "suite": [
+        "api",
+        "Login verification API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/login.api.spec.ts",
+            "line": 27,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "DELETE /api/verifyLogin",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 30,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 31,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 405 and reports that DELETE is unsupported",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/api/login.api.spec.ts",
+        "line": 38,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Rejects invalid credentials",
+      "suite": [
+        "api",
+        "Login verification API"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/api/login.api.spec.ts",
+            "line": 39,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "POST /api/verifyLogin with invalid credentials",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 45,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The HTTP status is 200",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/api/login.api.spec.ts",
+                "line": 46,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The response body contains code 404 and \"User not found!\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/cart.spec.ts",
+        "line": 23,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify address details in checkout page",
+      "suite": [
+        "regression",
+        "Order cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 37,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Register new user",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 45,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account creation confirmation is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 47,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as signed in",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 50,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add product to cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 55,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Process checkout",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 57,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The URL contains \"cart\"",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 61,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify delivery and billing address details",
+          "order": 3,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 66,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Delete account",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 68,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account deletion confirmation is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/cart.spec.ts",
+        "line": 73,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Download Invoice after purchase order",
+      "suite": [
+        "regression",
+        "Order cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 90,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add product to cart",
+          "order": 0,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 95,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open cart and proceed to checkout",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 97,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The URL contains \"cart\"",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 101,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Register new user during checkout",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 106,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account creation confirmation is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 108,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as signed in",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 111,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Return to checkout and verify address",
+          "order": 3,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 118,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Place order and enter payment details",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 123,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The order confirmation heading is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 126,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Download and verify invoice",
+          "order": 5,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 131,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The suggested file name is invoice.txt",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 138,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The invoice contains the customer name and the total purchase amount",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 141,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Continue to home page and delete account",
+          "order": 6,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 143,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The home page carousel is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 145,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account deletion confirmation is visible",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/cart.spec.ts",
+        "line": 150,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Place Order: Register while Checkout",
+      "suite": [
+        "regression",
+        "Order cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 169,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add product to cart",
+          "order": 0,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 173,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 175,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The cart table is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 178,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Process checkout",
+          "order": 2,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 183,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Fill all details in Signup and create account",
+          "order": 3,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 189,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify account created and continue to home page",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 190,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account creation confirmation is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 194,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify logged in as username at top and go to cart",
+          "order": 5,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 195,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as signed in",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 199,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Process checkout",
+          "order": 6,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 203,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify address and order details",
+          "order": 7,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 206,
+                  "column": 13
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 206,
+                  "column": 13
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 206,
+                  "column": 13
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 206,
+                  "column": 13
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 209,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter description in comment text area and click \"Place Order\"",
+          "order": 8,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 214,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter payment details and submit",
+          "order": 9,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 218,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The order confirmation heading is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 221,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Download and verify invoice",
+          "order": 10,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 225,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The suggested file name is invoice.txt",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 231,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The invoice contains the customer name and the total purchase amount",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 236,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Continue to home page",
+          "order": 11,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 239,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The home page carousel is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/cart.spec.ts",
+        "line": 243,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Place Order: Login before Checkout",
+      "suite": [
+        "regression",
+        "Order cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 256,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open login page and log in as registered user",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 259,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as signed in",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 262,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add product to cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 266,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open cart",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 268,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The cart table is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 271,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Process checkout",
+          "order": 3,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 275,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify address details and review order",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 278,
+                  "column": 13
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 278,
+                  "column": 13
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 278,
+                  "column": 13
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 278,
+                  "column": 13
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 281,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter order description and place order",
+          "order": 5,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 286,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter payment details and confirm order",
+          "order": 6,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 290,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The order confirmation heading is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/cart.spec.ts",
+        "line": 294,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Remove products from cart",
+      "suite": [
+        "regression",
+        "Order cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 298,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add product to cart",
+          "order": 0,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 302,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/cart.spec.ts",
+                "line": 304,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The cart table is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/cart.spec.ts",
+            "line": 307,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Remove product from cart",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 70,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/cart.spec.ts",
+                  "line": 309,
+                  "column": 13
+                }
+              ],
+              "description": "Product Blue Top is absent from the cart",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/contactUs.spec.ts",
+        "line": 10,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Contact Us Form",
+      "suite": [
+        "regression"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/contactUs.spec.ts",
+            "line": 16,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the home page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/contactUs.spec.ts",
+                "line": 18,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The home page logo is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/contactUs.spec.ts",
+            "line": 21,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the contact us page",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/contactUs.spec.ts",
+            "line": 25,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Fill in the contact us form",
+          "order": 2,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/contactUs.spec.ts",
+            "line": 29,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Upload an attachment",
+          "order": 3,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/contactUs.spec.ts",
+                "line": 31,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The selected attachment is contactUsFile.txt",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/contactUs.spec.ts",
+            "line": 36,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Submit the contact us form",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/contactUs.spec.ts",
+                "line": 38,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The form submission confirmation is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/contactUs.spec.ts",
+            "line": 41,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Return to home page",
+          "order": 5,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/contactUs.spec.ts",
+                "line": 43,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The home page carousel is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 19,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify All Products and product detail page",
+      "suite": [
+        "regression",
+        "Actions with products"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 23,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Ensure that the product list is visible",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 26,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The catalog contains at least one product",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 29,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open the product details for Blue Top",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 31,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The browser opens product_details/1",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 34,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify that product details are visible",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 35,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The product name is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 36,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The product category is visible",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 37,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The price is visible",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 38,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The availability is visible",
+              "order": 3
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 39,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The product condition is visible",
+              "order": 4
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 40,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The brand is visible",
+              "order": 5
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 44,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Search product",
+      "suite": [
+        "regression",
+        "Actions with products"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 45,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Search for Blue Top",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 47,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The search results heading is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 48,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "Blue Top appears in the search results",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 56,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Add Products in Cart",
+      "suite": [
+        "regression",
+        "Actions with products"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 62,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add Blue Top and Men Tshirt, then open the cart",
+          "order": 0,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 69,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify products, prices, quantities and totals in the cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 3
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "Product Men Tshirt is visible in the cart",
+              "order": 4
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "The unit price of Men Tshirt is Rs. 400",
+              "order": 5
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "The quantity of Men Tshirt is 1",
+              "order": 6
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 71,
+                  "column": 15
+                }
+              ],
+              "description": "The total for Men Tshirt is Rs. 400",
+              "order": 7
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 76,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify Product quantity in Cart",
+      "suite": [
+        "regression",
+        "Actions with products"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 83,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open the product details for Blue Top",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 85,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The browser opens product_details/1",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 88,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Increase quantity to 4 and add product to cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 94,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify that product is displayed in cart page with exact quantity",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 95,
+                  "column": 13
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 95,
+                  "column": 13
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 95,
+                  "column": 13
+                }
+              ],
+              "description": "The quantity of Blue Top is 4",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 95,
+                  "column": 13
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 2000",
+              "order": 3
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 99,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Search Products and Verify Cart After Login",
+      "suite": [
+        "regression",
+        "Actions with products"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 111,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Search for T-shirt",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 113,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The search results heading is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 117,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Verify all product names contain \"T-shirt\"",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 125,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Add all searched products to cart",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 128,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The search returns at least one product",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 136,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open cart and verify all searched products are visible",
+          "order": 3,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 144,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open Signup / Login and log in as registered user",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 146,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The login heading is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 148,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as logged in",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 154,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open cart again and verify products are still visible after login",
+          "order": 5,
+          "steps": [],
+          "expectedResults": []
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 163,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Add review on product",
+      "suite": [
+        "regression",
+        "Actions with products"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 164,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open the product details page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 167,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The review form heading is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 170,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Fill review and submit",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 175,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "A confirmation appears for the submitted review",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 184,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "View categories products",
+      "suite": [
+        "regression",
+        "Products categories and brands"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 185,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open subcategory - dress",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 189,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The heading identifies the women’s dresses category",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 193,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The category lists at least one product",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 196,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open subcategory - jeans",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 200,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The heading identifies the men’s jeans category",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 204,
+                "column": 7
+              },
+              "callStack": [],
+              "description": "The category lists at least one product",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 208,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "View brands products",
+      "suite": [
+        "regression",
+        "Products categories and brands"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 209,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open brand - Polo",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 213,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The heading identifies Polo products",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 217,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The catalog lists six Polo products",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 220,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open brand - H&M",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 224,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The heading identifies H&M products",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 228,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The catalog lists five H&M products",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/products.spec.ts",
+        "line": 233,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Add to cart from recommended items",
+      "suite": [
+        "regression"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 240,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Scroll to recommended items",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/products.spec.ts",
+                "line": 243,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The section is labeled \"recommended items\"",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 249,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Add recommended item to cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/products.spec.ts",
+            "line": 255,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Verify that product is displayed in cart page",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 256,
+                  "column": 11
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 256,
+                  "column": 11
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 256,
+                  "column": 11
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/regression/products.spec.ts",
+                  "line": 256,
+                  "column": 11
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 3
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/subscription.spec.ts",
+        "line": 11,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify Subscription in home page",
+      "suite": [
+        "regression",
+        "Subscription cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 12,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Scroll down to footer",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 14,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The subscription heading is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 17,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter email address in input and click arrow button",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 19,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "A subscription confirmation appears on the home page",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/subscription.spec.ts",
+        "line": 26,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify Subscription in Cart page",
+      "suite": [
+        "regression",
+        "Subscription cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 27,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Open the cart page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 29,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The empty cart message is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 32,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter email address in input and click arrow button",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 34,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "A subscription confirmation appears on the cart page",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/subscription.spec.ts",
+        "line": 41,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify Scroll Up using \"Arrow\" button and Scroll Down functionality",
+      "suite": [
+        "regression",
+        "Subscription cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 42,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Scroll down to bottom of the page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 44,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The subscription heading is in the viewport",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 47,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Click scroll up button and verify page scrolled up",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 49,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The home page carousel is in the viewport",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 50,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The carousel displays \"Full-Fledged practice website for Automation Engineers\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/subscription.spec.ts",
+        "line": 57,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Verify Scroll Up without \"Arrow\" button and Scroll Down functionality",
+      "suite": [
+        "regression",
+        "Subscription cases"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 58,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Scroll down to bottom of the page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 60,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The subscription heading is in the viewport",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/subscription.spec.ts",
+            "line": 63,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Scroll up to top of the page",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 65,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The home page carousel is in the viewport",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/regression/subscription.spec.ts",
+                "line": 66,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The carousel displays \"Full-Fledged practice website for Automation Engineers\"",
+              "order": 1
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/testCases.spec.ts",
+        "line": 3,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Verify Test Cases Page",
+      "suite": [
+        "regression"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/testCases.spec.ts",
+            "line": 7,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the test cases page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/testCases.spec.ts",
+                "line": 10,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The Test Cases heading is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/userAccount.spec.ts",
+        "line": 18,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Register user",
+      "suite": [
+        "regression",
+        "User registration"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 29,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Start registration with a new user",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 31,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account information form heading is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 37,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Fill in the registration form",
+          "order": 1,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 41,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Create the account",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 43,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account creation confirmation is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 49,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Continue as the registered user",
+          "order": 3,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 51,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the new user as logged in",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 57,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Delete the account",
+          "order": 4,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 59,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The account deletion confirmation is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/userAccount.spec.ts",
+        "line": 66,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Register User with existing email",
+      "suite": [
+        "regression",
+        "User registration"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 72,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Signup with already registered email address",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 74,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "A message states that the email address is already registered",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/userAccount.spec.ts",
+        "line": 83,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Login User with correct email and password",
+      "suite": [
+        "regression",
+        "User authentication"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 90,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Log in with the registered account",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 92,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as logged in",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/userAccount.spec.ts",
+        "line": 99,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Login User with incorrect email and password",
+      "suite": [
+        "regression",
+        "User authentication"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 102,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Enter an incorrect email address and password, then submit the login form",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 107,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "An error indicates that the email address or password is incorrect",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/regression/userAccount.spec.ts",
+        "line": 114,
+        "column": 3
+      },
+      "callStack": [],
+      "title": "Logout User",
+      "suite": [
+        "regression",
+        "User authentication"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 121,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Log in with the registered account",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 123,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as logged in",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/regression/userAccount.spec.ts",
+            "line": 129,
+            "column": 11
+          },
+          "callStack": [],
+          "title": "Log out",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/regression/userAccount.spec.ts",
+                "line": 131,
+                "column": 13
+              },
+              "callStack": [],
+              "description": "The login heading is visible again",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/smoke/auth.smoke.spec.ts",
+        "line": 3,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Registered user can log in",
+      "suite": [
+        "smoke"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/smoke/auth.smoke.spec.ts",
+            "line": 16,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the login page from the home page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/auth.smoke.spec.ts",
+                "line": 19,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The login form is visible",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/auth.smoke.spec.ts",
+            "line": 22,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Sign in with the registered account",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/auth.smoke.spec.ts",
+                "line": 24,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as signed in",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/smoke/cart.smoke.spec.ts",
+        "line": 3,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Product can be added to cart",
+      "suite": [
+        "smoke"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/smoke/cart.smoke.spec.ts",
+            "line": 15,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the home page and add Blue Top to the cart",
+          "order": 0,
+          "steps": [],
+          "expectedResults": []
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/cart.smoke.spec.ts",
+            "line": 20,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "View the cart and check the item details",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/cart.smoke.spec.ts",
+                "line": 22,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The cart table is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/cart.smoke.spec.ts",
+                  "line": 23,
+                  "column": 11
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/cart.smoke.spec.ts",
+                  "line": 23,
+                  "column": 11
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/cart.smoke.spec.ts",
+                  "line": 23,
+                  "column": 11
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 3
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/cart.smoke.spec.ts",
+                  "line": 23,
+                  "column": 11
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 4
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/smoke/catalog.smoke.spec.ts",
+        "line": 3,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Product catalogue and product details are available",
+      "suite": [
+        "smoke"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/smoke/catalog.smoke.spec.ts",
+            "line": 14,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the product catalogue from the home page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/catalog.smoke.spec.ts",
+                "line": 17,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The catalogue heading reads \"All Products\"",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/catalog.smoke.spec.ts",
+            "line": 20,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the product details for Blue Top",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/catalog.smoke.spec.ts",
+                "line": 22,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The product name is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/smoke/catalog.smoke.spec.ts",
+                "line": 23,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The product price is visible",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "tests/smoke/catalog.smoke.spec.ts",
+                "line": 24,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "Product availability is visible",
+              "order": 2
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/smoke/checkout.smoke.spec.ts",
+        "line": 4,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Registered user can place an order",
+      "suite": [
+        "smoke"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/smoke/checkout.smoke.spec.ts",
+            "line": 22,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Sign in from the home page with a registered account",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                "line": 26,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The navigation bar shows the registered user as signed in",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/checkout.smoke.spec.ts",
+            "line": 29,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Add Blue Top and review the cart",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 32,
+                  "column": 11
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 32,
+                  "column": 11
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 32,
+                  "column": 11
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 32,
+                  "column": 11
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/checkout.smoke.spec.ts",
+            "line": 35,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Proceed to checkout and review the order",
+          "order": 2,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 45,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 37,
+                  "column": 11
+                }
+              ],
+              "description": "Product Blue Top is visible in the cart",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 46,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 37,
+                  "column": 11
+                }
+              ],
+              "description": "The unit price of Blue Top is Rs. 500",
+              "order": 1
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 47,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 37,
+                  "column": 11
+                }
+              ],
+              "description": "The quantity of Blue Top is 1",
+              "order": 2
+            },
+            {
+              "source": {
+                "filePath": "components/CartItemsTableComponent.ts",
+                "line": 48,
+                "column": 11
+              },
+              "callStack": [
+                {
+                  "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                  "line": 37,
+                  "column": 11
+                }
+              ],
+              "description": "The total for Blue Top is Rs. 500",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/checkout.smoke.spec.ts",
+            "line": 40,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Place the order and submit payment details",
+          "order": 3,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/checkout.smoke.spec.ts",
+                "line": 44,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The order confirmation heading is visible",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    },
+    {
+      "source": {
+        "filePath": "tests/smoke/home.smoke.spec.ts",
+        "line": 3,
+        "column": 1
+      },
+      "callStack": [],
+      "title": "Home page and primary navigation",
+      "suite": [
+        "smoke"
+      ],
+      "tags": [],
+      "projects": [],
+      "modifiers": [],
+      "testData": {},
+      "customFields": {},
+      "preconditions": [],
+      "steps": [
+        {
+          "source": {
+            "filePath": "tests/smoke/home.smoke.spec.ts",
+            "line": 10,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the home page",
+          "order": 0,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/home.smoke.spec.ts",
+                "line": 12,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The home page logo is visible",
+              "order": 0
+            },
+            {
+              "source": {
+                "filePath": "tests/smoke/home.smoke.spec.ts",
+                "line": 13,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The home page carousel is visible",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "filePath": "tests/smoke/home.smoke.spec.ts",
+            "line": 16,
+            "column": 9
+          },
+          "callStack": [],
+          "title": "Open the product catalogue",
+          "order": 1,
+          "steps": [],
+          "expectedResults": [
+            {
+              "source": {
+                "filePath": "tests/smoke/home.smoke.spec.ts",
+                "line": 18,
+                "column": 11
+              },
+              "callStack": [],
+              "description": "The catalogue heading reads \"All Products\"",
+              "order": 0
+            }
+          ]
+        }
+      ],
+      "postconditions": []
+    }
+  ]
+}

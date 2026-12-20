@@ -15,7 +15,7 @@ test('Contact Us Form', regressionTestDetails('@support'), async ({
 
   await test.step('Open the home page', async () => {
     await homePage.goto();
-    await expect(homePage.logo).toBeVisible();
+    await expect(homePage.logo, 'The home page logo is visible').toBeVisible();
   });
 
   await test.step('Open the contact us page', async () => {
@@ -28,18 +28,18 @@ test('Contact Us Form', regressionTestDetails('@support'), async ({
 
   await test.step('Upload an attachment', async () => {
     await contactUsPage.uploadAttachment(CONTACT_US_ATTACHMENT);
-    await expect(contactUsPage.uploadFileInput).toHaveValue(
+    await expect(contactUsPage.uploadFileInput, 'The selected attachment is contactUsFile.txt').toHaveValue(
       /contactUsFile\.txt$/
     );
   });
 
   await test.step('Submit the contact us form', async () => {
     await contactUsPage.submitContactUsForm();
-    await expect(contactUsPage.successSubmit).toBeVisible();
+    await expect(contactUsPage.successSubmit, 'The form submission confirmation is visible').toBeVisible();
   });
 
   await test.step('Return to home page', async () => {
     await contactUsPage.returnToHomePage();
-    await expect(homePage.sliderCarousel).toBeVisible();
+    await expect(homePage.sliderCarousel, 'The home page carousel is visible').toBeVisible();
   });
 });
